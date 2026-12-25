@@ -1,0 +1,931 @@
+{
+  "generated": "crystal-cursor-pack",
+  "finish": "blue-white outer glow + navy cutline",
+  "sizes": [
+    128,
+    96,
+    64,
+    48,
+    32
+  ],
+  "cursors": [
+    {
+      "source": 0,
+      "id": "01-arrow",
+      "name": "普通箭头",
+      "cursor": "default",
+      "file": "arrow.cur",
+      "role": "Arrow",
+      "role_zh": "正常选择",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        32.0,
+        14.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            34,
+            18
+          ]
+        },
+        "96": {
+          "hotspot": [
+            26,
+            14
+          ]
+        },
+        "64": {
+          "hotspot": [
+            17,
+            9
+          ]
+        },
+        "48": {
+          "hotspot": [
+            13,
+            7
+          ]
+        },
+        "32": {
+          "hotspot": [
+            9,
+            5
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 1,
+      "id": "02-pointer",
+      "name": "手形",
+      "cursor": "pointer",
+      "file": "hand.cur",
+      "role": "Hand",
+      "role_zh": "链接选择",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        47.0,
+        9.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            52,
+            18
+          ]
+        },
+        "96": {
+          "hotspot": [
+            39,
+            14
+          ]
+        },
+        "64": {
+          "hotspot": [
+            26,
+            9
+          ]
+        },
+        "48": {
+          "hotspot": [
+            20,
+            7
+          ]
+        },
+        "32": {
+          "hotspot": [
+            13,
+            5
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 2,
+      "id": "03-text",
+      "name": "文本选择 I 形",
+      "cursor": "text",
+      "file": "text.cur",
+      "role": "IBeam",
+      "role_zh": "文本选择",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 3,
+      "id": "04-help",
+      "name": "问号帮助",
+      "cursor": "help",
+      "file": "help.cur",
+      "role": "Help",
+      "role_zh": "帮助选择",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        18.24,
+        8.48
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            18,
+            18
+          ]
+        },
+        "96": {
+          "hotspot": [
+            14,
+            14
+          ]
+        },
+        "64": {
+          "hotspot": [
+            9,
+            9
+          ]
+        },
+        "48": {
+          "hotspot": [
+            7,
+            7
+          ]
+        },
+        "32": {
+          "hotspot": [
+            5,
+            5
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 4,
+      "id": "05-col-resize",
+      "name": "左右调整",
+      "cursor": "col-resize",
+      "file": "col-resize.cur",
+      "role": null,
+      "role_zh": null,
+      "install": false,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            63
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            47
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 5,
+      "id": "06-move",
+      "name": "四向移动",
+      "cursor": "move",
+      "file": "move.cur",
+      "role": "SizeAll",
+      "role_zh": "移动",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 6,
+      "id": "07-nwse-resize",
+      "name": "斜向缩放",
+      "cursor": "nwse-resize",
+      "file": "diag-nwse.cur",
+      "role": "SizeNWSE",
+      "role_zh": "沿对角线调整大小 1",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 7,
+      "id": "08-zoom-in",
+      "name": "放大",
+      "cursor": "zoom-in",
+      "file": "zoom-in.cur",
+      "role": null,
+      "role_zh": null,
+      "install": false,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        52.0,
+        53.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            50,
+            51
+          ]
+        },
+        "96": {
+          "hotspot": [
+            38,
+            38
+          ]
+        },
+        "64": {
+          "hotspot": [
+            25,
+            25
+          ]
+        },
+        "48": {
+          "hotspot": [
+            19,
+            19
+          ]
+        },
+        "32": {
+          "hotspot": [
+            13,
+            13
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 8,
+      "id": "09-grab",
+      "name": "张开的手",
+      "cursor": "grab",
+      "file": "grab.cur",
+      "role": null,
+      "role_zh": null,
+      "install": false,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        75.0,
+        80.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            71,
+            80
+          ]
+        },
+        "96": {
+          "hotspot": [
+            53,
+            60
+          ]
+        },
+        "64": {
+          "hotspot": [
+            35,
+            40
+          ]
+        },
+        "48": {
+          "hotspot": [
+            27,
+            30
+          ]
+        },
+        "32": {
+          "hotspot": [
+            18,
+            20
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 9,
+      "id": "10-grabbing",
+      "name": "握紧 · 抓取中",
+      "cursor": "grabbing",
+      "file": "grabbing.cur",
+      "role": null,
+      "role_zh": null,
+      "install": false,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        66.0,
+        80.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            63,
+            73
+          ]
+        },
+        "96": {
+          "hotspot": [
+            47,
+            55
+          ]
+        },
+        "64": {
+          "hotspot": [
+            31,
+            37
+          ]
+        },
+        "48": {
+          "hotspot": [
+            23,
+            27
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            18
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 10,
+      "id": "11-crosshair",
+      "name": "十字准星",
+      "cursor": "crosshair",
+      "file": "crosshair.cur",
+      "role": "Crosshair",
+      "role_zh": "精确选择",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 11,
+      "id": "12-not-allowed",
+      "name": "禁止",
+      "cursor": "not-allowed",
+      "file": "not-allowed.cur",
+      "role": "No",
+      "role_zh": "不可用",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 12,
+      "id": "13-progress",
+      "name": "后台处理中",
+      "cursor": "progress",
+      "file": "working.cur",
+      "role": "AppStarting",
+      "role_zh": "后台运行",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        25.76,
+        13.52
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            25,
+            18
+          ]
+        },
+        "96": {
+          "hotspot": [
+            19,
+            14
+          ]
+        },
+        "64": {
+          "hotspot": [
+            13,
+            9
+          ]
+        },
+        "48": {
+          "hotspot": [
+            10,
+            7
+          ]
+        },
+        "32": {
+          "hotspot": [
+            7,
+            5
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 13,
+      "id": "14-wait",
+      "name": "等待 / 忙",
+      "cursor": "wait",
+      "file": "busy.cur",
+      "role": "Wait",
+      "role_zh": "忙",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 14,
+      "id": "15-ew-resize",
+      "name": "列宽调整",
+      "cursor": "ew-resize",
+      "file": "resize-we.cur",
+      "role": "SizeWE",
+      "role_zh": "水平调整大小",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 15,
+      "id": "16-ns-resize",
+      "name": "行高调整",
+      "cursor": "ns-resize",
+      "file": "resize-ns.cur",
+      "role": "SizeNS",
+      "role_zh": "垂直调整大小",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    },
+    {
+      "source": 16,
+      "id": "14-nesw-resize",
+      "name": "另一斜向缩放（补齐系统槽位）",
+      "cursor": "nesw-resize",
+      "file": "diag-nesw.cur",
+      "role": "SizeNESW",
+      "role_zh": "沿对角线调整大小 2",
+      "install": true,
+      "sizes": [
+        128,
+        96,
+        64,
+        48,
+        32
+      ],
+      "hotspot_svg": [
+        64.0,
+        64.0
+      ],
+      "frames": {
+        "128": {
+          "hotspot": [
+            64,
+            64
+          ]
+        },
+        "96": {
+          "hotspot": [
+            48,
+            48
+          ]
+        },
+        "64": {
+          "hotspot": [
+            32,
+            32
+          ]
+        },
+        "48": {
+          "hotspot": [
+            24,
+            24
+          ]
+        },
+        "32": {
+          "hotspot": [
+            16,
+            16
+          ]
+        }
+      },
+      "bytes": 136606
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Crystal Ice app cursors",
+    "description": "DSH Web client pages only: gives col-resize, grab, grabbing and zoom-in the Crystal Ice look and draws motion afterimages, blue-white star trails and resting sparkles. Other apps and websites get no trail: the Windows .cur scheme is static, and this plugin never runs outside DSH."
+  }
+}

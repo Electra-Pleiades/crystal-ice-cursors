@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Crystal Ice dynamic effects test</title>
+<style>
+  html, body { margin: 0; width: 100%; height: 100%; overflow: hidden; }
+  body { background: radial-gradient(circle at 72% 38%, #102b46 0%, #081727 45%, #060e1b 100%); }
+  #stage { position: fixed; inset: 0; cursor: default; }
+  #fake { position: fixed; pointer-events: none; width: 32px; height: 32px; z-index: 2147483648; }
+  .copy { position: absolute; left: 64px; top: 54px; color: #c9def1; font: 18px/1.7 "Segoe UI", "Microsoft YaHei UI", sans-serif; opacity: .78; }
+  .copy b { color: white; font-size: 28px; letter-spacing: .02em; }
+</style>
+</head>
+<body>
+<div id="stage">
+  <div class="copy"><b>Crystal Ice · 星芒拖影</b><br>移动：水晶残影 + 蓝白星芒拖尾 · 速度越快，拖尾越短（高速约为慢速的 1/3）<br>完全静止：持续随机生成小星芒</div>
+</div>
+<img id="fake" src="../preview/frames/01-arrow-64.png" alt="">
+<script>
+window.__ModuleLoader__ = { load(def) { window.__testPluginDef = def; } };
+</script>
+<script src="../../crystal-app-cursors/client.js"></script>
+<script>
+const cleanups = [];
+const params = new URLSearchParams(location.search);
+if (!params.has('off')) {
+  window.__testPluginDef.factory().apply({
+    effect(fn) { const cleanup = fn(); if (typeof cleanup === 'function') cleanups.push(cleanup); },
+  });
+}
+window.__testCleanups = cleanups;
+// Headless --virtual-time-budget only advances rAF-driven pages while the page
+// keeps producing frames; real DSH obeys the ordinary rAF loop by itself.
+let heartbeat = 0;
+setInterval(() => {
+  document.documentElement.dataset.fxTestTick = String(++heartbeat);
+  const effectCanvas = document.querySelector('canvas[data-crystal-ice-fx]');
+  if (effectCanvas) effectCanvas.getContext('2d').getImageData(0, 0, 1, 1);
+}, 30);
+let frameHeartbeat = 0;
+(function testFrameDriver() {
+  document.documentElement.dataset.fxTestFrame = String(++frameHeartbeat);
+  requestAnimationFrame(testFrameDriver);
+})();
+// In headless virtual time only, reading the full canvas gives the compositor
+// a reason to deliver rAF frames while the simulated pointer is stationary.
+setInterval(() => {
+  const c = document.querySelector('canvas[data-crystal-ice-fx]');
+  if (!c) return;
+  const d = c.getContext('2d').getImageData(0, 0, c.width, c.height).data;
+  let n = 0;
+  for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++;
+  document.documentElement.dataset.fxPainted = String(n);
+}, 80);
+const mode = params.get('mode') || 'fast';
+const rawMode = params.get('raw') === '1';
+const stage = document.getElementById('stage');
+const fake = document.getElementById('fake');
+const HX = 8.5, HY = 4.5;
+function moveTo(x, y, first = false) {
+  fake.style.left = (x - HX) + 'px';
+  fake.style.top = (y - HY) + 'px';
+  stage.dispatchEvent(new PointerEvent(first ? 'pointerover' : (rawMode ? 'pointerrawupdate' : 'pointermove'), {
+    clientX: x, clientY: y, bubbles: true, pointerType: 'mouse', view: window,
+  }));
+  if (first && rawMode) {
+    stage.dispatchEvent(new PointerEvent('pointerrawupdate', {
+      clientX: x, clientY: y, bubbles: true, pointerType: 'mouse', view: window,
+    }));
+  }
+}
+setTimeout(() => {
+  if (mode === 'idle') {
+    moveTo(800, 450, true);
+    return;
+  }
+  if (mode === 'jump') {
+    moveTo(420, 450, true);
+    let x = 420, y = 450, step = 0;
+    const timer = setInterval(() => {
+      step++;
+      if (step <= 18) {
+        x += 5;
+        moveTo(x, y);
+      } else if (step === 19) {
+        // Simulated dropped-input discontinuity: must not draw a straight bridge.
+        x = 1180; y = 270;
+        moveTo(x, y);
+      } else if (step <= 32) {
+        x += 3; y -= 1;
+        moveTo(x, y);
+      } else {
+        clearInterval(timer);
+      }
+    }, 16);
+    return;
+  }
+  const fast = mode === 'fast';
+  const totalSteps = fast ? 39 : 312;
+  const fromX = 170, toX = 1320, y = 430;
+  let first = true;
+  let stepIndex = 0;
+  const timer = setInterval(() => {
+    stepIndex++;
+    const k = Math.min(1, stepIndex / totalSteps);
+    const eased = k;
+    const x = fromX + (toX - fromX) * eased;
+    const yy = y + Math.sin(k * Math.PI * 2.4) * 44 - k * 90;
+    moveTo(x, yy, first);
+    first = false;
+    if (k >= 1) clearInterval(timer);
+  }, 16);
+}, 180);
+</script>
+</body>
+</html>

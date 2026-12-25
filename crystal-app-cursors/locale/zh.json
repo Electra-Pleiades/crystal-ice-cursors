@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "水晶应用内鼠标指针",
+    "description": "仅在 DSH Desktop 的页面内生效：把 col-resize、grab、grabbing、zoom-in 显示为水晶指针，并绘制移动残影、蓝白星芒拖尾与静止小星芒。DSH 之外的其他应用和网页没有拖尾（Windows .cur 指针只能静态发光）；本插件不会离开 DSH 的页面进程。"
+  }
+}

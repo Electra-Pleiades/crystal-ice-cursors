@@ -1,0 +1,346 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+* { box-sizing: border-box; }
+html, body { margin: 0; padding: 0; background: transparent !important; }
+body { display: grid; grid-template-columns: repeat(4, 512px); grid-auto-rows: 520px;
+       width: 2048px; }
+.svg-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+.cell { display: flex; align-items: center; justify-content: center;
+        width: 512px; height: 520px; overflow: hidden; background: transparent; }
+.cell svg.cur { display: block; width: 512px; height: 520px; overflow: visible;
+               filter: none !important; }
+</style></head><body>
+<svg class="svg-defs" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="iceBase" x1="0" y1="0" x2="128" y2="128" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#ecfdff"/>
+      <stop offset=".25" stop-color="#b5f2ff"/>
+      <stop offset=".52" stop-color="#79e1fd"/>
+      <stop offset=".78" stop-color="#35b5f0"/>
+      <stop offset="1" stop-color="#1b83d9"/>
+    </linearGradient>
+
+    <!-- Faceted arrow, also reused in the progress and help pointers. -->
+    <g id="arrowCrystal" stroke="#e8fdff" stroke-opacity=".36" stroke-width=".7" stroke-linejoin="round">
+      <polygon points="32,14 32,94 50,77" fill="#81e3ff"/>
+      <polygon points="32,14 50,77 67,70" fill="#d8faff"/>
+      <polygon points="32,14 67,70 94,70" fill="#4eccf8"/>
+      <polygon points="50,77 64,108 82,99" fill="#1e87db"/>
+      <polygon points="50,77 82,99 67,70" fill="#2aa3ea"/>
+      <polygon points="32,14 41,32 39,54 32,42" fill="#ffffff" fill-opacity=".52" stroke="none"/>
+    </g>
+
+    <!-- Six cut faces of a bidirectional crystal arrow. -->
+    <g id="biArrowCrystal" stroke="#e8fdff" stroke-opacity=".34" stroke-width=".65" stroke-linejoin="round">
+      <polygon points="8,64 36,36 36,64" fill="#e7fcff"/>
+      <polygon points="36,54 92,54 92,64 36,64" fill="#b5f3ff"/>
+      <polygon points="120,64 92,36 92,64" fill="#64d8fc"/>
+      <polygon points="8,64 36,92 36,64" fill="#48c6f6"/>
+      <polygon points="36,64 92,64 92,74 36,74" fill="#279fe8"/>
+      <polygon points="120,64 92,92 92,64" fill="#1d85d9"/>
+    </g>
+
+    <!-- Twelve individually coloured facets forming the waiting ring. -->
+    <g id="waitRing" stroke="#e8fdff" stroke-opacity=".36" stroke-width=".62" stroke-linejoin="round">
+      <polygon points="64,24 84,29.4 75.5,44.1 64,41" fill="#bdf4ff"/>
+      <polygon points="84,29.4 98.6,44 83.9,52.5 75.5,44.1" fill="#90e8ff"/>
+      <polygon points="98.6,44 104,64 87,64 83.9,52.5" fill="#68d9fc"/>
+      <polygon points="104,64 98.6,84 83.9,75.5 87,64" fill="#48c8f6"/>
+      <polygon points="98.6,84 84,98.6 75.5,83.9 83.9,75.5" fill="#31b1ee"/>
+      <polygon points="84,98.6 64,104 64,87 75.5,83.9" fill="#2498e5"/>
+      <polygon points="64,104 44,98.6 52.5,83.9 64,87" fill="#299ae6"/>
+      <polygon points="44,98.6 29.4,84 44.1,75.5 52.5,83.9" fill="#40bdf2"/>
+      <polygon points="29.4,84 24,64 41,64 44.1,75.5" fill="#70dbfc"/>
+      <polygon points="24,64 29.4,44 44.1,52.5 41,64" fill="#a1edff"/>
+      <polygon points="29.4,44 44,29.4 52.5,44.1 44.1,52.5" fill="#d1f8ff"/>
+      <polygon points="44,29.4 64,24 64,41 52.5,44.1" fill="#eefdff"/>
+    </g>
+  </defs>
+</svg>
+<div class="cell" data-icon="icon-01"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶质感的普通箭头">
+        <use href="#arrowCrystal"/>
+      </svg></div>
+<div class="cell" data-icon="icon-02"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶质感的手形指针"
+           stroke="#e8fdff" stroke-opacity=".56" stroke-width="1.05" stroke-linejoin="round">
+        <defs>
+          <clipPath id="clip-pointer">
+            <rect x="38" y="52" width="62" height="54" rx="22"/>
+            <rect x="38" y="9" width="18" height="62" rx="9"/>
+            <rect x="55" y="43" width="18" height="29" rx="9"/>
+            <rect x="70" y="49" width="17" height="24" rx="8.5"/>
+            <rect x="84" y="56" width="15" height="20" rx="7.5"/>
+            <rect x="18" y="67" width="42" height="18" rx="9" transform="rotate(-12 39 76)"/>
+          </clipPath>
+        </defs>
+        <g fill="url(#iceBase)">
+          <rect x="38" y="52" width="62" height="54" rx="22"/>
+          <rect x="38" y="9" width="18" height="62" rx="9"/>
+          <rect x="55" y="43" width="18" height="29" rx="9"/>
+          <rect x="70" y="49" width="17" height="24" rx="8.5"/>
+          <rect x="84" y="56" width="15" height="20" rx="7.5"/>
+          <rect x="18" y="67" width="42" height="18" rx="9" transform="rotate(-12 39 76)"/>
+        </g>
+        <!-- Light follows each finger along its own axis instead of cutting across it. -->
+        <g clip-path="url(#clip-pointer)" stroke-opacity=".3" stroke-width=".6">
+          <!-- Palm planes fan out naturally from the wrist. -->
+          <polygon points="38,78 58,73 68,104 52,108 37,95" fill="#f2feff" fill-opacity=".23"/>
+          <polygon points="58,73 78,73 82,91 69,108 58,97" fill="#9cebff" fill-opacity=".17"/>
+          <polygon points="78,73 101,72 104,95 94,104 69,108 82,91" fill="#0f61bd" fill-opacity=".19"/>
+          <!-- Extended index finger: bright bevel at left, shaded side at right. -->
+          <polygon points="40,18 46,12 47,59 41,67" fill="#ffffff" fill-opacity=".30"/>
+          <polygon points="49,13 55,20 55,65 50,71" fill="#1670c9" fill-opacity=".20"/>
+          <!-- Three folded fingers: a small highlight and shadow on each knuckle. -->
+          <polygon points="57,45 63,43 64,61 57,65" fill="#f1feff" fill-opacity=".28"/>
+          <polygon points="65,45 72,48 72,67 65,69" fill="#176fc8" fill-opacity=".19"/>
+          <polygon points="72,51 78,49 79,64 72,67" fill="#e8fcff" fill-opacity=".18"/>
+          <polygon points="80,51 86,54 86,68 80,69" fill="#176cc5" fill-opacity=".20"/>
+          <polygon points="86,57 91,56 92,69 86,70" fill="#e5fbff" fill-opacity=".14"/>
+          <polygon points="93,58 99,60 99,70 93,72" fill="#1568c0" fill-opacity=".19"/>
+          <!-- Thumb: one slim specular plane along its upper edge. -->
+          <polygon points="23,72 51,65 56,71 29,79" fill="#ffffff" fill-opacity=".25"/>
+          <polygon points="29,80 55,73 59,77 53,84 33,86" fill="#1567bf" fill-opacity=".14"/>
+        </g>
+        <path d="M54 83 Q67 89 78 86" fill="none" stroke="#155eae" stroke-opacity=".5" stroke-width="1.45" stroke-linecap="round"/>
+      </svg></div>
+<div class="cell" data-icon="icon-03"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶质感的文本选择 I 形指针"
+           stroke="#ebfdff" stroke-opacity=".38" stroke-width=".65" stroke-linejoin="round">
+        <polygon points="36,16 92,16 99,23 29,23" fill="#d2f8ff"/>
+        <polygon points="29,23 99,23 92,30 36,30" fill="#60d7fc"/>
+        <polygon points="55,30 64,30 64,98 55,98" fill="#bdf4ff"/>
+        <polygon points="64,30 73,30 73,98 64,98" fill="#4fcbf7"/>
+        <polygon points="29,105 36,98 92,98 99,105" fill="#86e5fe"/>
+        <polygon points="29,105 99,105 92,112 36,112" fill="#2da9ed"/>
+        <polygon points="36,16 76,16 65,21 32,21" fill="#ffffff" fill-opacity=".38" stroke="none"/>
+        <polygon points="56.5,33 60,33 60,95 56.5,95" fill="#ffffff" fill-opacity=".38" stroke="none"/>
+      </svg></div>
+<div class="cell" data-icon="icon-04"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶箭号与蓝宝石问号组成的帮助指针"
+           stroke="#e8fdff" stroke-opacity=".36" stroke-width=".6" stroke-linejoin="round">
+        <g transform="translate(-8 -3) scale(.82)"><use href="#arrowCrystal"/></g>
+        <!-- Eight cut faces of a small ice-blue gem, with the question mark as its dark inclusion. -->
+        <polygon points="96,86 96,60 114.4,67.6" fill="#e5fbff"/>
+        <polygon points="96,86 114.4,67.6 122,86" fill="#b9f4ff"/>
+        <polygon points="96,86 122,86 114.4,104.4" fill="#86e6fe"/>
+        <polygon points="96,86 114.4,104.4 96,112" fill="#5dd5fb"/>
+        <polygon points="96,86 96,112 77.6,104.4" fill="#37b6f0"/>
+        <polygon points="96,86 77.6,104.4 70,86" fill="#2b9fe9"/>
+        <polygon points="96,86 70,86 77.6,67.6" fill="#50cbf7"/>
+        <polygon points="96,86 77.6,67.6 96,60" fill="#9debff"/>
+        <text x="96" y="104" text-anchor="middle" font-family="Segoe UI, Arial, sans-serif"
+              font-size="60" font-weight="900" fill="#ffffff" stroke="#0a4d8a" stroke-width="2.2"
+              stroke-linejoin="round" paint-order="stroke fill">?</text>
+      </svg></div>
+<div class="cell" data-icon="icon-05"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶双向箭与冰柱组成的左右调整指针"
+           stroke="#e8fdff" stroke-opacity=".35" stroke-width=".62" stroke-linejoin="round">
+        <!-- Two arrow pieces pass behind the central crystal column. -->
+        <polygon points="8,64 36,42 32,56 64,56 64,64" fill="#b5f2ff"/>
+        <polygon points="8,64 64,64 64,72 32,72 36,86" fill="#44c4f5"/>
+        <polygon points="120,64 92,42 96,56 64,56 64,64" fill="#70dcfd"/>
+        <polygon points="120,64 64,64 64,72 96,72 92,86" fill="#279ee8"/>
+        <!-- Upper-left catch-light and lower-right shadow planes. -->
+        <polygon points="31,45 35,42 27,58 17,64" fill="#ffffff" fill-opacity=".42" stroke="none"/>
+        <polygon points="109,82 94,85 92,77 111,66" fill="#1769c3" fill-opacity=".27" stroke="none"/>
+        <!-- Central crystal pillar: four planes meeting like a cut gemstone. -->
+        <polygon points="64,14 58,27 58,64 64,64" fill="#d1f8ff"/>
+        <polygon points="64,14 70,27 70,64 64,64" fill="#66d8fc"/>
+        <polygon points="64,64 58,64 58,101 64,116" fill="#49c7f6"/>
+        <polygon points="64,64 70,64 70,101 64,116" fill="#2296e4"/>
+        <polygon points="64,18 61.5,29 61.5,94 64,101" fill="#ffffff" fill-opacity=".30" stroke="none"/>
+      </svg></div>
+<div class="cell" data-icon="icon-06"><svg class="cur" viewBox="0 0 128 130" aria-label="四枚水晶箭头组成的四向移动指针"
+           stroke="#e8fdff" stroke-opacity=".38" stroke-width=".62" stroke-linejoin="round">
+        <g>
+          <polygon points="64,6 43,31 57,31 57,64 64,64" fill="#dcfaff"/>
+          <polygon points="64,6 85,31 71,31 71,64 64,64" fill="#59d2f9"/>
+        </g>
+        <g transform="rotate(90 64 64)">
+          <polygon points="64,6 43,31 57,31 57,64 64,64" fill="#aeefff"/>
+          <polygon points="64,6 85,31 71,31 71,64 64,64" fill="#31b0ee"/>
+        </g>
+        <g transform="rotate(180 64 64)">
+          <polygon points="64,6 43,31 57,31 57,64 64,64" fill="#9eebff"/>
+          <polygon points="64,6 85,31 71,31 71,64 64,64" fill="#248fe2"/>
+        </g>
+        <g transform="rotate(270 64 64)">
+          <polygon points="64,6 43,31 57,31 57,64 64,64" fill="#c9f7ff"/>
+          <polygon points="64,6 85,31 71,31 71,64 64,64" fill="#3abaf1"/>
+        </g>
+        <!-- Faceted centre stone hides the four joins. -->
+        <polygon points="64,64 64,46 82,64" fill="#effdff"/>
+        <polygon points="64,64 82,64 64,82" fill="#76defd"/>
+        <polygon points="64,64 64,82 46,64" fill="#2da7eb"/>
+        <polygon points="64,64 46,64 64,46" fill="#adeeff"/>
+      </svg></div>
+<div class="cell" data-icon="icon-07"><svg class="cur" viewBox="0 0 128 130" aria-label="沿对角线放置的水晶双向箭头">
+        <g transform="rotate(45 64 64) translate(64 64) scale(1.1) translate(-64 -64)">
+          <use href="#biArrowCrystal"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-08"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶放大镜与冰晶加号指针"
+           stroke="#e8fdff" stroke-opacity=".36" stroke-width=".62" stroke-linejoin="round">
+        <!-- Pointed, two-faced crystal handle behind the lens. -->
+        <polygon points="80,80 87,73 122,122" fill="#d6f9ff"/>
+        <polygon points="80,80 122,122 73,87" fill="#2ea9ec"/>
+        <!-- Recycled 12-facet ring, slightly smaller and moved to the lens centre. -->
+        <use href="#waitRing" transform="translate(52 53) scale(.95) translate(-64 -64)"/>
+        <!-- Square-cut ice-blue plus made of two crystal bars. -->
+        <path d="M39 53 H65 M52 40 V66" fill="none" stroke="url(#iceBase)" stroke-opacity="1" stroke-width="10" stroke-linecap="butt"/>
+        <path d="M41 51 H56 M50 42 V55" fill="none" stroke="#f4feff" stroke-opacity=".55" stroke-width="1.8" stroke-linecap="butt"/>
+      </svg></div>
+<div class="cell" data-icon="icon-09"><svg class="cur" viewBox="0 0 128 130" aria-label="切面丰富的水晶张开手掌指针"
+           stroke="#e8fdff" stroke-opacity=".4" stroke-width=".65" stroke-linejoin="round">
+        <defs>
+          <clipPath id="clip-grab">
+            <path d="M23 5.5V20c0 2.2-1.8 4-4 4h-7.3c-1.08 0-2.1-.43-2.85-1.19L1 14.83s1.26-1.23 1.3-1.25c.22-.19.49-.29.79-.29.22 0 .42.06.6.16.04.01 4.31 2.46 4.31 2.46V4c0-.83.67-1.5 1.5-1.5S10 3.17 10 4v7h1V1.5c0-.83.67-1.5 1.5-1.5S14 1.17 14 2.5V11h1V2.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5V11h1V5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5z"
+                  transform="translate(13 7) scale(4.45)"/>
+          </clipPath>
+        </defs>
+        <path d="M23 5.5V20c0 2.2-1.8 4-4 4h-7.3c-1.08 0-2.1-.43-2.85-1.19L1 14.83s1.26-1.23 1.3-1.25c.22-.19.49-.29.79-.29.22 0 .42.06.6.16.04.01 4.31 2.46 4.31 2.46V4c0-.83.67-1.5 1.5-1.5S10 3.17 10 4v7h1V1.5c0-.83.67-1.5 1.5-1.5S14 1.17 14 2.5V11h1V2.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5V11h1V5.5c0-.83.67-1.5 1.5-1.5s1.5.67 1.5 1.5z"
+              transform="translate(13 7) scale(4.45)" fill="url(#iceBase)" stroke="#dffbff" stroke-opacity=".78" stroke-width=".95"/>
+        <!-- Each fingertip gets its own cut planes; every edge follows the finger or palm anatomy. -->
+        <g clip-path="url(#clip-grab)" stroke-opacity=".24" stroke-width=".55">
+          <!-- Four finger prisms: light edge on the left, shadow on the right. -->
+          <polygon points="49,33 55,24 56,54 50,62" fill="#f5feff" fill-opacity=".38"/>
+          <polygon points="56,24 62,28 62,55 56,59" fill="#1a76d0" fill-opacity=".16"/>
+          <polygon points="64,19 71,13 72,54 64,59" fill="#f5feff" fill-opacity=".39"/>
+          <polygon points="72,13 80,22 79,55 72,58" fill="#1a76d0" fill-opacity=".16"/>
+          <polygon points="82,24 88,17 90,54 82,59" fill="#f1feff" fill-opacity=".29"/>
+          <polygon points="90,17 96,23 96,55 90,58" fill="#186fc8" fill-opacity=".18"/>
+          <polygon points="99,37 105,31 106,55 99,61" fill="#eafdff" fill-opacity=".26"/>
+          <polygon points="106,31 114,36 118,54 114,60 106,58" fill="#1667c0" fill-opacity=".19"/>
+          <!-- Raised thenar and hypothenar pads frame a concave, darker palm basin. -->
+          <polygon points="37,63 49,61 57,69 57,86 51,103 38,106 32,91 32,76" fill="#effeff" fill-opacity=".11"/>
+          <polygon points="103,61 117,63 120,80 115,101 101,114 87,112 95,96 102,79" fill="#d2f8ff" fill-opacity=".09"/>
+          <polygon points="56,68 67,63 94,61 104,68 106,82 99,95 86,105 72,109 60,101 52,88 52,77"
+                   fill="#176ac5" fill-opacity=".09"/>
+          <!-- Interior cut planes: shadow in the upper-left, reflected light below. -->
+          <polygon points="56,70 82,65 80,81 54,82" fill="#0f5ab5" fill-opacity=".08"/>
+          <polygon points="82,65 103,69 104,81 80,81" fill="#145fb9" fill-opacity=".04"/>
+          <polygon points="54,82 80,81 77,102 69,106 59,99 52,89" fill="#b4f2ff" fill-opacity=".05"/>
+          <polygon points="80,81 104,81 99,94 87,103 77,102" fill="#dffaff" fill-opacity=".07"/>
+          <polygon points="60,98 71,105 86,101 96,91 92,100 77,108 62,103" fill="#ffffff" fill-opacity=".06" stroke="none"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-10"><svg class="cur" viewBox="0 0 128 130" aria-label="手指弯曲向内并遮住凹形手心的水晶握拳指针"
+           stroke-linejoin="round">
+        <defs>
+          <clipPath id="clip-fist-palm">
+            <rect x="35" y="48" width="79" height="68" rx="28"/>
+          </clipPath>
+        </defs>
+
+        <!-- The cupped palm sits behind: its centre is a darker, recessed bowl and its pads catch light. -->
+        <rect x="35" y="48" width="79" height="68" rx="28" fill="url(#iceBase)"
+              stroke="#dffbff" stroke-opacity=".86" stroke-width="1.35"/>
+        <g clip-path="url(#clip-fist-palm)" stroke="#e8fdff" stroke-opacity=".22" stroke-width=".55">
+          <polygon points="35,64 48,61 57,68 57,87 51,103 38,107 32,91 32,76" fill="#effeff" fill-opacity=".10"/>
+          <polygon points="103,60 117,62 120,80 116,101 102,114 87,112 95,96 102,79" fill="#d2f8ff" fill-opacity=".09"/>
+          <polygon points="56,68 67,63 94,61 104,68 106,82 99,95 86,105 72,109 60,101 52,88 52,77"
+                   fill="#176ac5" fill-opacity=".10"/>
+          <polygon points="56,70 82,65 80,81 54,82" fill="#0f5ab5" fill-opacity=".08"/>
+          <polygon points="82,65 103,69 104,81 80,81" fill="#145fb9" fill-opacity=".04"/>
+          <polygon points="54,82 80,81 77,102 69,106 59,99 52,89" fill="#b4f2ff" fill-opacity=".05"/>
+          <polygon points="80,81 104,81 99,94 87,103 77,102" fill="#dffaff" fill-opacity=".07"/>
+          <polygon points="60,98 71,105 86,101 96,91 92,100 77,108 62,103" fill="#ffffff" fill-opacity=".06" stroke="none"/>
+        </g>
+
+        <!-- Four fingers curl over the palm; the tips angle inward and cover most of the hollow. -->
+        <g transform="rotate(6 100 56)">
+          <rect x="92" y="42" width="16" height="45" rx="8" fill="url(#iceBase)"
+                stroke="#dffbff" stroke-opacity=".88" stroke-width="1.25"/>
+          <rect x="95" y="47" width="3.5" height="28" rx="1.75" fill="#ffffff" fill-opacity=".27" stroke="none"/>
+          <rect x="102" y="45" width="4" height="32" rx="2" fill="#186fc8" fill-opacity=".16" stroke="none"/>
+          <path d="M95 67 Q99 70 104 67" fill="none" stroke="#155eae" stroke-opacity=".5"
+                stroke-width="1.27" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(2.5 84.5 47)">
+          <rect x="75" y="28" width="19" height="64" rx="9.5" fill="url(#iceBase)"
+                stroke="#dffbff" stroke-opacity=".88" stroke-width="1.25"/>
+          <rect x="78" y="34" width="4" height="48" rx="2" fill="#ffffff" fill-opacity=".30" stroke="none"/>
+          <rect x="87" y="31" width="4.5" height="51" rx="2.25" fill="#186fc8" fill-opacity=".17" stroke="none"/>
+          <path d="M79 60 Q84 64 89 60" fill="none" stroke="#155eae" stroke-opacity=".5"
+                stroke-width="1.27" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(-2.5 65 45)">
+          <rect x="55" y="25" width="20" height="67" rx="10" fill="url(#iceBase)"
+                stroke="#dffbff" stroke-opacity=".9" stroke-width="1.25"/>
+          <rect x="58" y="31" width="4.5" height="51" rx="2.25" fill="#ffffff" fill-opacity=".33" stroke="none"/>
+          <rect x="68" y="30" width="4.5" height="53" rx="2.25" fill="#186fc8" fill-opacity=".17" stroke="none"/>
+          <path d="M59 59 Q64 63 70 59" fill="none" stroke="#155eae" stroke-opacity=".5"
+                stroke-width="1.27" stroke-linecap="round"/>
+        </g>
+        <g transform="rotate(-5 47.5 52)">
+          <rect x="39" y="39" width="17" height="48" rx="8.5" fill="url(#iceBase)"
+                stroke="#dffbff" stroke-opacity=".9" stroke-width="1.25"/>
+          <rect x="42" y="45" width="4" height="35" rx="2" fill="#ffffff" fill-opacity=".33" stroke="none"/>
+          <rect x="49" y="44" width="4.5" height="37" rx="2.25" fill="#186fc8" fill-opacity=".16" stroke="none"/>
+        </g>
+
+        <!-- Thumb wraps across the outside of the curled fingers and into the lower palm. -->
+        <g transform="rotate(-7 42 82)">
+          <rect x="21" y="73" width="42" height="18" rx="9" fill="url(#iceBase)"
+                stroke="#e7fcff" stroke-opacity=".88" stroke-width="1.6"/>
+          <rect x="25" y="76" width="29" height="4" rx="2" fill="#ffffff" fill-opacity=".30" stroke="none"/>
+          <rect x="28" y="84" width="28" height="3.5" rx="1.75" fill="#1567bf" fill-opacity=".14" stroke="none"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-11"><svg class="cur" viewBox="0 0 128 130" aria-label="四支冰晶棱片与中心宝石组成的十字准星"
+           stroke="#e8fdff" stroke-opacity=".4" stroke-width=".62" stroke-linejoin="round">
+        <!-- Four double-cut crystal blades. -->
+        <polygon points="64,8 56,46 64,64" fill="#e5fbff"/>
+        <polygon points="64,8 72,46 64,64" fill="#62d6fb"/>
+        <polygon points="120,64 86,56 64,64" fill="#c5f6ff"/>
+        <polygon points="120,64 86,72 64,64" fill="#31b0ee"/>
+        <polygon points="64,120 72,82 64,64" fill="#279be7"/>
+        <polygon points="64,120 56,82 64,64" fill="#a8efff"/>
+        <polygon points="8,64 40,56 64,64" fill="#e7fcff"/>
+        <polygon points="8,64 40,72 64,64" fill="#48c6f6"/>
+        <!-- Bright little gem at the exact crossing. -->
+        <polygon points="64,64 64,52 76,64" fill="#f2feff"/>
+        <polygon points="64,64 76,64 64,76" fill="#a5eeff"/>
+        <polygon points="64,64 64,76 52,64" fill="#3bbaf1"/>
+        <polygon points="64,64 52,64 64,52" fill="#d1f8ff"/>
+      </svg></div>
+<div class="cell" data-icon="icon-12"><svg class="cur" viewBox="0 0 128 130" aria-label="一体成型的八切面水晶禁止标记与半透明荧光蓝圆盘"
+           stroke="#e8fdff" stroke-opacity=".36" stroke-width=".55" stroke-linejoin="round">
+        <!-- Translucent fluorescent-blue fill: exactly 20% opacity. -->
+        <circle cx="64" cy="64" r="36" fill="#05e8ff" fill-opacity=".20"/>
+        <defs>
+          <!-- One continuous silhouette: outer ring + diagonal bridge, with the two inner openings cut out. -->
+          <mask id="prohibit-crystal-cut" maskUnits="userSpaceOnUse" x="0" y="0" width="128" height="130">
+            <circle cx="64" cy="64" r="40" fill="#ffffff"/>
+            <circle cx="64" cy="64" r="32.5" fill="#000000"/>
+            <polygon points="35,35 52,40.7 87.3,76 93,93 76,87.3 40.7,52" fill="#ffffff"/>
+          </mask>
+        </defs>
+        <!-- A single radial facet field shows through both ring and bridge: they are one crystal piece. -->
+        <g mask="url(#prohibit-crystal-cut)">
+          <polygon points="64,64 64,23 93,35" fill="#b9f4ff"/>
+          <polygon points="64,64 93,35 105,64" fill="#8fe8ff"/>
+          <polygon points="64,64 105,64 93,93" fill="#59d3fa"/>
+          <polygon points="64,64 93,93 64,105" fill="#31aeee"/>
+          <polygon points="64,64 64,105 35,93" fill="#2b9fe8"/>
+          <polygon points="64,64 35,93 23,64" fill="#3ab9f1"/>
+          <polygon points="64,64 23,64 35,35" fill="#84e5ff"/>
+          <polygon points="64,64 35,35 64,23" fill="#eefdff"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-13"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶箭头与缩小冰晶转环组成的后台处理指针">
+        <g transform="translate(4 4) scale(.68)"><use href="#arrowCrystal"/></g>
+        <use href="#waitRing" transform="translate(88 91) scale(.525) translate(-64 -64)"/>
+      </svg></div>
+<div class="cell" data-icon="icon-14"><svg class="cur" viewBox="0 0 128 130" aria-label="十二面冰晶环组成的等待指针">
+        <use href="#waitRing"/>
+      </svg></div>
+<div class="cell" data-icon="icon-15"><svg class="cur" viewBox="0 0 128 130" aria-label="六切面水平水晶双向箭头">
+        <g transform="translate(64 64) scale(1.06) translate(-64 -64)">
+          <use href="#biArrowCrystal"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-16"><svg class="cur" viewBox="0 0 128 130" aria-label="六切面垂直水晶双向箭头">
+        <g transform="rotate(90 64 64) translate(64 64) scale(1.06) translate(-64 -64)">
+          <use href="#biArrowCrystal"/>
+        </g>
+      </svg></div>
+<div class="cell" data-icon="icon-14-nesw"><svg class="cur" viewBox="0 0 128 130" aria-label="水晶双向箭头 NESW"><g transform="rotate(-45 64 64) translate(64 64) scale(1.1) translate(-64 -64)"><use href="#biArrowCrystal"/></g></svg></div>
+</body></html>

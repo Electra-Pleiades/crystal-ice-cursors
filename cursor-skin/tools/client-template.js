@@ -237,6 +237,8 @@ window.__ModuleLoader__.load({
           const IDLE_DELAY = 135;       // ms without pointer movement before sparkles begin
           const REST_GRACE_MS = 45;     // pause long enough to count as resting
           const REST_FADE_MS = 320;     // fast wall-clock fade-out once movement stops
+          const IDLE_CANVAS_SIZE = 192; // CSS px: resting sparkles only need a small local surface
+          const IDLE_FRAME_INTERVAL = 1000 / 30; // resting sparkles render at 30 fps instead of every rAF
           const ghosts = [];
           const stars = [];
           let inside = false;
@@ -249,18 +251,70 @@ window.__ModuleLoader__.load({
           let nextIdleAt = 0;
           let raf = 0, lastFrameAt = 0;
           let width = 1, height = 1, dpr = 1;
+          let compact = false, originX = 0, originY = 0;
+          let prevDirty = null, lastPaintAt = 0;
+
+          const configureSurface = (surfaceWidth, surfaceHeight) => {
+            canvas.width = Math.round(surfaceWidth * dpr);
+            canvas.height = Math.round(surfaceHeight * dpr);
+            paint.setTransform(dpr, 0, 0, dpr, -originX * dpr, -originY * dpr);
+            paint.imageSmoothingEnabled = true;
+            paint.imageSmoothingQuality = 'high';
+            // Assigning width/height clears the backing store.
+            prevDirty = null;
+          };
 
           const resize = () => {
             width = Math.max(1, window.innerWidth);
             height = Math.max(1, window.innerHeight);
             dpr = clamp(window.devicePixelRatio || 1, 1, 3);
-            canvas.width = Math.round(width * dpr);
-            canvas.height = Math.round(height * dpr);
-            paint.setTransform(dpr, 0, 0, dpr, 0, 0);
-            paint.imageSmoothingEnabled = true;
-            paint.imageSmoothingQuality = 'high';
+            if (compact) {
+              const size = Math.min(IDLE_CANVAS_SIZE, width, height);
+              originX = clamp(Math.round(posX - size / 2), 0, Math.max(0, width - size));
+              originY = clamp(Math.round(posY - size / 2), 0, Math.max(0, height - size));
+              canvas.style.left = originX + 'px';
+              canvas.style.top = originY + 'px';
+              canvas.style.width = size + 'px';
+              canvas.style.height = size + 'px';
+              configureSurface(size, size);
+            } else {
+              originX = 0; originY = 0;
+              canvas.style.left = '0';
+              canvas.style.top = '0';
+              canvas.style.width = '100vw';
+              canvas.style.height = '100vh';
+              configureSurface(width, height);
+            }
           };
           resize();
+
+          // While resting, switch the overlay from the full viewport to a
+          // 192×192 local surface around the pointer. Idle sparkles stay
+          // inside that area, so clearing/compositing a full-screen transparent
+          // canvas every frame is no longer necessary.
+          const setCompact = (next) => {
+            if (compact === next) return;
+            compact = next;
+            if (next) {
+              const size = Math.min(IDLE_CANVAS_SIZE, width, height);
+              originX = clamp(Math.round(posX - size / 2), 0, Math.max(0, width - size));
+              originY = clamp(Math.round(posY - size / 2), 0, Math.max(0, height - size));
+              canvas.style.left = originX + 'px';
+              canvas.style.top = originY + 'px';
+              canvas.style.width = size + 'px';
+              canvas.style.height = size + 'px';
+              configureSurface(size, size);
+            } else {
+              originX = 0; originY = 0;
+              canvas.style.left = '0';
+              canvas.style.top = '0';
+              canvas.style.width = '100vw';
+              canvas.style.height = '100vh';
+              configureSurface(width, height);
+            }
+            lastFrameAt = performance.now();
+            lastPaintAt = 0;
+          };
 
           const pushGhost = (x, y, sprite, born, life) => {
             if (ghosts.length > 240) ghosts.splice(0, ghosts.length - 240);
@@ -273,6 +327,7 @@ window.__ModuleLoader__.load({
               x, y, vx, vy, size, life, alpha, born: now,
               rot: extra.rot, spin: extra.spin, variant: extra.variant,
               phase: extra.phase, twinkleRate: extra.twinkleRate, fade: extra.fade,
+              idle: !!extra.idle,
             });
           };
 
@@ -324,6 +379,7 @@ window.__ModuleLoader__.load({
                 phase: rand(0, Math.PI * 2),
                 twinkleRate: rand(0.009, 0.021),
                 fade: 0.8,
+                idle: true,
               },
             );
           };
@@ -332,6 +388,7 @@ window.__ModuleLoader__.load({
             curSprite = spriteFromEvent(event);
             if (inside) return;
             inside = true;
+            if (compact) setCompact(false);
             posX = lastX = event.clientX;
             posY = lastY = event.clientY;
             lastEventAt = now;
@@ -371,6 +428,7 @@ window.__ModuleLoader__.load({
             const dx = nx - posX, dy = ny - posY;
             const dist = Math.hypot(dx, dy);
             if (dist < 0.05) return;
+            if (compact) setCompact(false);
 
             // A fresh stroke after a pause starts with fresh speed/tail state.
             if (now - lastEventAt > PAUSE_RESET_MS) {
@@ -477,7 +535,17 @@ window.__ModuleLoader__.load({
           const onResize = () => resize();
 
           const draw = (now) => {
-            paint.clearRect(0, 0, width, height);
+            // Only the region touched by the previous frame is cleared. During
+            // movement this avoids forcing a full-viewport transparent layer
+            // update on every animation frame; while resting, the canvas itself
+            // is already reduced to the small local idle surface.
+            if (prevDirty) {
+              paint.clearRect(
+                prevDirty.x0, prevDirty.y0,
+                prevDirty.x1 - prevDirty.x0, prevDirty.y1 - prevDirty.y0,
+              );
+            }
+            let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
 
             // Fading afterimages of the exact cursor shape at past positions.
             paint.globalCompositeOperation = 'source-over';
@@ -493,6 +561,10 @@ window.__ModuleLoader__.load({
                 ghost.x - sprite.hx * k, ghost.y - sprite.hy * k,
                 GHOST_SIZE, GHOST_SIZE,
               );
+              x0 = Math.min(x0, ghost.x - 36);
+              y0 = Math.min(y0, ghost.y - 36);
+              x1 = Math.max(x1, ghost.x + 36);
+              y1 = Math.max(y1, ghost.y + 36);
             }
 
             // Additive blue-white star particles.
@@ -509,9 +581,15 @@ window.__ModuleLoader__.load({
               const r = star.size * (0.78 + 0.22 * Math.min(1, t / 0.16));
               paint.drawImage(sparkles[star.variant], -r, -r, r * 2, r * 2);
               paint.restore();
+              const extent = r * 1.5 + 2;
+              x0 = Math.min(x0, star.x - extent);
+              y0 = Math.min(y0, star.y - extent);
+              x1 = Math.max(x1, star.x + extent);
+              y1 = Math.max(y1, star.y + extent);
             }
             paint.globalAlpha = 1;
             paint.globalCompositeOperation = 'source-over';
+            prevDirty = Number.isFinite(x0) ? { x0, y0, x1, y1 } : null;
           };
 
           const tick = () => {
@@ -520,6 +598,14 @@ window.__ModuleLoader__.load({
             // Use one clock for rAF ticks and pointer timestamps. (Ignoring the
             // rAF argument also keeps this correct under virtual-time test tools.)
             const now = performance.now();
+            // Idle sparkles are tiny and slow; 30 fps looks the same while
+            // cutting main-thread/compositor work in half. Movement still uses
+            // the normal display refresh rate.
+            if (compact && now - lastPaintAt < IDLE_FRAME_INTERVAL) {
+              raf = requestAnimationFrame(tick);
+              return;
+            }
+            lastPaintAt = now;
             const elapsedSec = Math.max(0, Math.min(0.5, (now - (lastFrameAt || now)) / 1000));
             const dt = clamp(elapsedSec, 0, 0.05);
             lastFrameAt = now;
@@ -569,6 +655,13 @@ window.__ModuleLoader__.load({
               nextIdleAt = 0;
             }
 
+            // Once every trail ghost and trail star has gone, shrink the
+            // backing store to a local 192×192 CSS surface around the pointer.
+            if (!compact && inside && now - lastMoveAt >= IDLE_DELAY
+                && ghosts.length === 0 && stars.every((star) => star.idle)) {
+              setCompact(true);
+              lastPaintAt = now;
+            }
             draw(now);
             raf = requestAnimationFrame(tick);
           };

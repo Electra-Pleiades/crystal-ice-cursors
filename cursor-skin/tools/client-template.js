@@ -241,7 +241,8 @@ window.__ModuleLoader__.load({
           const IDLE_FRAME_INTERVAL = 1000 / 30; // resting sparkles render at 30 fps instead of every rAF
           const ghosts = [];
           const stars = [];
-          let inside = false;
+          let inside = false;              // pointer is over this page
+          let pageActive = true;           // page is focused and visible
           let posX = 0, posY = 0;
           let lastX = 0, lastY = 0;
           let lastEventAt = 0, lastMoveAt = -1e9;
@@ -530,8 +531,24 @@ window.__ModuleLoader__.load({
             inside = false;
             nextIdleAt = 0;
           };
-          const onBlur = () => { inside = false; nextIdleAt = 0; };
-          const onVisibility = () => { if (document.hidden) { inside = false; nextIdleAt = 0; } };
+          // Keep pointer presence separate from window focus. Leaving the
+          // DSH window must stop births immediately, while returning via
+          // Alt+Tab (with a stationary pointer already over the page) must
+          // resume the idle loop without waiting for another mouse move.
+          const onBlur = () => {
+            pageActive = false;
+            nextIdleAt = 0;
+          };
+          const onFocus = () => {
+            pageActive = !document.hidden;
+            nextIdleAt = 0;
+            if (pageActive && inside) ensureLoop();
+          };
+          const onVisibility = () => {
+            pageActive = !document.hidden;
+            nextIdleAt = 0;
+            if (pageActive && inside) ensureLoop();
+          };
           const onResize = () => resize();
 
           const draw = (now) => {
@@ -594,7 +611,7 @@ window.__ModuleLoader__.load({
 
           const tick = () => {
             raf = 0;
-            if (!inside && ghosts.length === 0 && stars.length === 0) return;
+            if ((!inside || !pageActive) && ghosts.length === 0 && stars.length === 0) return;
             // Use one clock for rAF ticks and pointer timestamps. (Ignoring the
             // rAF argument also keeps this correct under virtual-time test tools.)
             const now = performance.now();
@@ -639,7 +656,7 @@ window.__ModuleLoader__.load({
             }
 
             // When movement truly stops, continuously birth tiny random stars around the pointer.
-            if (inside && now - lastMoveAt >= IDLE_DELAY) {
+            if (pageActive && inside && now - lastMoveAt >= IDLE_DELAY) {
               if (nextIdleAt === 0) nextIdleAt = now + 20;
               // Catch up when a busy page lowers the rAF rate: birth timestamps
               // stay on the steady schedule, so idle sparkle density does not
@@ -657,7 +674,7 @@ window.__ModuleLoader__.load({
 
             // Once every trail ghost and trail star has gone, shrink the
             // backing store to a local 192×192 CSS surface around the pointer.
-            if (!compact && inside && now - lastMoveAt >= IDLE_DELAY
+            if (!compact && pageActive && inside && now - lastMoveAt >= IDLE_DELAY
                 && ghosts.length === 0 && stars.every((star) => star.idle)) {
               setCompact(true);
               lastPaintAt = now;
@@ -677,6 +694,7 @@ window.__ModuleLoader__.load({
           window.addEventListener('pointerrawupdate', onRawPointerMove, true);
           window.addEventListener('pointerout', onLeave, true);
           window.addEventListener('blur', onBlur);
+          window.addEventListener('focus', onFocus);
           document.addEventListener('visibilitychange', onVisibility);
           window.addEventListener('resize', onResize);
 
@@ -687,6 +705,7 @@ window.__ModuleLoader__.load({
             window.removeEventListener('pointerrawupdate', onRawPointerMove, true);
             window.removeEventListener('pointerout', onLeave, true);
             window.removeEventListener('blur', onBlur);
+            window.removeEventListener('focus', onFocus);
             document.removeEventListener('visibilitychange', onVisibility);
             window.removeEventListener('resize', onResize);
             canvas.remove();
